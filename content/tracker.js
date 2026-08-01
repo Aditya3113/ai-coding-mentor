@@ -14,7 +14,6 @@ function getProblemContext() {
 }
 
 function injectGitHubModal(title, code) {
-    // 1. NUKE ANY EXISTING MODALS BEFORE CREATING A NEW ONE
     const existing = document.getElementById('ai-mentor-github-modal');
     if (existing) existing.remove();
 
@@ -166,18 +165,34 @@ function findAcceptedResultElement() {
     return null;
 }
 
-const observer = new MutationObserver(() => {
-    const resultEl = findAcceptedResultElement();
+let isSubmitting = false;
 
-    if (!resultEl) {
-        modalHandledForCurrentResult = false;
-        return;
+document.addEventListener('click', (e) => {
+    const submitBtn = e.target.closest('[data-e2e-locator="console-submit-button"]');
+    if (submitBtn) {
+        isSubmitting = true;
+        setTimeout(() => { isSubmitting = false; }, 30000); 
     }
+});
 
-    if (!modalHandledForCurrentResult && !document.getElementById('ai-mentor-github-modal')) {
-        modalHandledForCurrentResult = true;
-        const context = getProblemContext();
-        injectGitHubModal(context.title, context.code);
+document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        isSubmitting = true;
+        setTimeout(() => { isSubmitting = false; }, 30000);
+    }
+});
+
+const observer = new MutationObserver(() => {
+    if (!isSubmitting) return; 
+
+    const resultSpan = document.querySelector('[data-e2e-locator="submission-result"]');
+    
+    if (resultSpan && resultSpan.innerText.includes('Accepted')) {
+        if (!document.getElementById('ai-mentor-github-modal')) {
+            const context = getProblemContext();
+            injectGitHubModal(context.title, context.code);
+            isSubmitting = false;
+        }
     }
 });
 
