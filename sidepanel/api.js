@@ -3,7 +3,7 @@ async function getDatabase() {
     return new Promise((resolve) => {
         chrome.storage.local.get(['problemDatabase', 'lastFetch'], async (result) => {
             const now = new Date().getTime();
-            const oneDay = 0; 
+            const oneDay = 24 * 60 * 60 * 1000;
             
             if (result.problemDatabase && result.lastFetch && (now - result.lastFetch < oneDay)) {
                 resolve(result.problemDatabase);
