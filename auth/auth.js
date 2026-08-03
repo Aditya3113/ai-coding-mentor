@@ -65,10 +65,10 @@ async function checkUserPremium(uid) {
         const doc = await userRef.get();
 
         if (doc.exists) {
-            return doc.data().premium === true;
+            return doc.data().isPremium === true;
         } else {
             console.log("New user detected. Creating free profile...");
-            await userRef.set({ premium: false, signupDate: new Date().toISOString() });
+            await userRef.set({ isPremium: false, signupDate: new Date().toISOString() });
             return false;
         }
     } catch (error) {
@@ -85,7 +85,7 @@ async function upgradeUserToPremium(uid) {
     try {
         console.log("Upgrading user to premium in database...");
         await app.firestore().collection('users').doc(uid).update({ 
-            premium: true 
+            isPremium: true 
         });
         return true;
     } catch (error) {
@@ -94,14 +94,42 @@ async function upgradeUserToPremium(uid) {
     }
 }
 
-function getCurrentUser() {
+window.getCurrentUser = () => {
     return new Promise((resolve) => {
-        const unsubscribe = app.auth().onAuthStateChanged(user => {
+        const unsubscribe = firebase.auth().onAuthStateChanged((user) => {
             unsubscribe();
             resolve(user);
         });
     });
-}
+};
+
+window.getUserProfileData = async (uid) => {
+    try {
+        const db = firebase.firestore();
+        const doc = await db.collection('users').doc(uid).get();
+        if (doc.exists) {
+            return doc.data();
+        }
+        return null;
+    } catch (error) {
+        console.error("Error fetching user profile:", error);
+        return null;
+    }
+};
+
+window.saveGitHubSettingsToFirebase = async (uid, token, repo) => {
+    try {
+        const db = firebase.firestore();
+        await db.collection('users').doc(uid).set({
+            githubToken: token,
+            githubRepo: repo
+        }, { merge: true });
+        return true;
+    } catch (error) {
+        console.error("Error saving GitHub settings:", error);
+        return false;
+    }
+};
 
 window.signInWithGoogle = signInWithGoogle;
 window.checkUserPremium = checkUserPremium;

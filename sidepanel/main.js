@@ -10,8 +10,28 @@ async function initAuth(providedUser = undefined) {
         authProfileBtn.style.color = "#fff";
         authProfileBtn.innerHTML = globalUser.email ? globalUser.email.charAt(0).toUpperCase() : "U";
         dropdownEmail.textContent = globalUser.email || "Premium User";
-        globalIsPremium = await window.checkUserPremium(globalUser.uid);
+        
+        let profileData = null;
+        if (typeof window.getUserProfileData === 'function') {
+            profileData = await window.getUserProfileData(globalUser.uid);
+        }
+        
+        globalIsPremium = profileData?.isPremium || await window.checkUserPremium(globalUser.uid);
+
+        if (profileData && profileData.githubToken) {
+            chrome.storage.local.set({
+                githubToken: profileData.githubToken,
+                githubRepo: profileData.githubRepo || 'LeetCode-Solutions'
+            });
+        }
+
         fetchContext(); 
+        
+        const companyPrepState = document.getElementById('companyPrepState');
+        if (companyPrepState && companyPrepState.style.display === 'block') {
+            if (typeof renderCompanyQuestions === 'function') renderCompanyQuestions();
+        }
+
     } else {
         authProfileBtn.style.background = "#30363d";
         authProfileBtn.style.color = "#8b949e";
@@ -54,6 +74,9 @@ if (signOutBtn) {
             globalIsPremium = false;
             profileDropdown.style.display = "none";
             signOutBtn.innerText = "Sign Out";
+            
+            chrome.storage.local.remove(['githubToken', 'githubRepo']);
+            
             fetchContext(); 
         }
     });
@@ -233,10 +256,8 @@ chrome.runtime.onMessage.addListener((message) => { if (message.action === "SPA_
 chrome.tabs.onActivated.addListener(fetchContext);
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => { if (changeInfo.status === 'complete' && tab.active) fetchContext(); });
 
-// --- SETTINGS MODAL LISTENERS ---
 if (settingsBtn) {
     settingsBtn.addEventListener('click', () => {
-        // Fetch existing settings to populate the fields
         chrome.storage.local.get(['githubToken', 'githubRepo'], (result) => {
             if (result.githubToken) ghTokenInput.value = result.githubToken;
             if (result.githubRepo) ghRepoInput.value = result.githubRepo;
@@ -253,23 +274,29 @@ if (closeSettingsBtn) {
 }
 
 if (saveSettingsBtn) {
-    saveSettingsBtn.addEventListener('click', () => {
+    saveSettingsBtn.addEventListener('click', async () => {
         const token = ghTokenInput.value.trim();
         const repo = ghRepoInput.value.trim() || 'LeetCode-Solutions'; 
 
-        saveSettingsBtn.innerText = "Saving...";
+        saveSettingsBtn.innerText = "Saving to Cloud...";
         
-        chrome.storage.local.set({ githubToken: token, githubRepo: repo }, () => {
-            settingsSaveStatus.style.display = 'block';
-            saveSettingsBtn.innerText = "Save Configuration";
-            
-            setTimeout(() => {
-                settingsSaveStatus.style.display = 'none';
-                settingsModal.style.display = 'none';
-            }, 1200);
-        });
+        chrome.storage.local.set({ githubToken: token, githubRepo: repo });
+
+        if (globalUser && typeof window.saveGitHubSettingsToFirebase === 'function') {
+            await window.saveGitHubSettingsToFirebase(globalUser.uid, token, repo);
+        }
+        
+        settingsSaveStatus.style.display = 'block';
+        saveSettingsBtn.innerText = "Save Configuration";
+        
+        setTimeout(() => {
+            settingsSaveStatus.style.display = 'none';
+            settingsModal.style.display = 'none';
+        }, 1200);
     });
 }
 
 initAuth();
-syncHistoricalLeetCodeData();
+if (typeof syncHistoricalLeetCodeData === 'function') {
+    syncHistoricalLeetCodeData();
+}
