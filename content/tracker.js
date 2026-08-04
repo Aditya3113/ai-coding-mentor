@@ -53,22 +53,17 @@ function injectGitHubModal(title, code) {
         </div>
     `;
 
-    // Append to body FIRST, so the elements actually exist in the DOM
     document.body.appendChild(overlay);
 
-    // 2. THE ULTIMATE KILL SWITCH
-    // This forces the browser to look up the exact live node and destroy it.
     const killModal = () => {
         const liveModal = document.getElementById('ai-mentor-github-modal');
         if (liveModal) liveModal.remove();
     };
 
-    // 3. BIND EVENTS DIRECTLY TO THE DOM NODES
     const cancelBtn = document.getElementById('gh-cancel');
     const pushBtn = document.getElementById('gh-push');
     const modalBg = document.getElementById('ai-mentor-github-modal');
 
-    // Cancel Button Click
     if (cancelBtn) {
         cancelBtn.onclick = (e) => {
             e.preventDefault();
@@ -124,9 +119,6 @@ function injectGitHubModal(title, code) {
 
 let modalHandledForCurrentResult = false;
 
-// Reset the "already handled" flag the moment a new submission attempt actually starts,
-// since LeetCode may just swap the result text in place (Accepted -> Judging -> Accepted)
-// without ever removing the element, which the MutationObserver alone can miss.
 function markNewSubmissionAttempt() {
     modalHandledForCurrentResult = false;
 }
@@ -148,14 +140,11 @@ document.addEventListener('keydown', (e) => {
 }, true);
 
 function findAcceptedResultElement() {
-    // Primary: the locator LeetCode has historically used.
     const primary = document.querySelector('[data-e2e-locator="submission-result"]');
     if (primary) {
         return primary.innerText.includes('Accepted') ? primary : null;
     }
 
-    // Fallback: if that attribute is gone (LeetCode changed their markup), look for a
-    // small leaf element whose text is exactly "Accepted".
     const candidates = document.querySelectorAll('span, div');
     for (const el of candidates) {
         if (el.children.length === 0 && el.innerText && el.innerText.trim() === 'Accepted') {
@@ -189,9 +178,12 @@ const observer = new MutationObserver(() => {
     
     if (resultSpan && resultSpan.innerText.includes('Accepted')) {
         if (!document.getElementById('ai-mentor-github-modal')) {
-            const context = getProblemContext();
-            injectGitHubModal(context.title, context.code);
             isSubmitting = false;
+            chrome.storage.local.get(['githubSyncEnabled'], (result) => {
+                if (result.githubSyncEnabled === false) return;
+                const context = getProblemContext();
+                injectGitHubModal(context.title, context.code);
+            });
         }
     }
 });

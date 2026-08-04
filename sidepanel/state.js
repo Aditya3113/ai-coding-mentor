@@ -2,11 +2,12 @@
 var globalUser = null;
 var globalIsPremium = false;
 
+// Single source of truth for premium status changes — keeps globalIsPremium
+// and the header badge in sync no matter where premium status is updated.
 function setPremiumStatus(isPremium) {
     globalIsPremium = isPremium;
-    if (premiumBadge) premiumBadge.style.display = isPremium ? "flex" : "none";
+    if (premiumBadge) premiumBadge.style.display = isPremium ? "inline-block" : "none";
 }
-
 var globalDatabaseArray = [];
 
 var timerInterval = null;
@@ -15,7 +16,7 @@ var isTimerRunning = false;
 
 // Header & Auth
 const authProfileBtn = document.getElementById('authProfileBtn');
-const premiumBadge = document.getElementById('premiumBadge'); 
+const premiumBadge = document.getElementById('premiumBadge');
 const profileDropdown = document.getElementById('profileDropdown');
 const dropdownEmail = document.getElementById('dropdownEmail');
 const signOutBtn = document.getElementById('signOutBtn');
@@ -57,5 +58,6 @@ const settingsModal = document.getElementById('settingsModal');
 const closeSettingsBtn = document.getElementById('closeSettingsBtn');
 const ghTokenInput = document.getElementById('ghTokenInput');
 const ghRepoInput = document.getElementById('ghRepoInput');
+const githubSyncToggle = document.getElementById('githubSyncToggle');
 const saveSettingsBtn = document.getElementById('saveSettingsBtn');
 const settingsSaveStatus = document.getElementById('settingsSaveStatus');

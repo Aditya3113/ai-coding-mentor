@@ -23,6 +23,45 @@
 
     * { box-sizing: border-box; }
 
+    /* Toggle Switch (used for GitHub Sync setting) */
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: var(--border);
+      border-radius: 22px;
+      transition: 0.2s;
+    }
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .toggle-switch input:checked + .toggle-slider {
+      background-color: #2ea043;
+    }
+    .toggle-switch input:checked + .toggle-slider:before {
+      transform: translateX(18px);
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       margin: 0;
@@ -186,6 +225,7 @@
     <div class="header-title-group">
       <span class="problem-title" id="headerTitle">Prep Dashboard</span>
       <span class="difficulty-badge" id="difficultyBadge" style="display:none"></span>
+      <span id="premiumBadge" title="Premium Member" style="display: none; font-size: 10px; font-weight: 700; letter-spacing: 0.5px; color: #ff9800; background: rgba(255, 152, 0, 0.12); border: 1px solid rgba(255, 152, 0, 0.4); border-radius: 4px; padding: 2px 6px; margin-left: 6px; vertical-align: middle;">PRO</span>
     </div>
     
     <div style="display: flex; gap: 12px; align-items: center;">
@@ -194,12 +234,9 @@
         </button>
 
         <div class="profile-container" id="profileContainer" style="display: flex; align-items: center; gap: 6px;">
-          <div id="premiumBadge" title="Premium Member" style="display: none; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #ffd700, #ff9800); box-shadow: 0 0 6px rgba(255, 152, 0, 0.6);">
-              <svg viewBox="0 0 24 24" fill="#000" stroke="none" style="width: 13px; height: 13px;"><path d="M5 16L3 6l5.5 5L12 4l3.5 7L21 6l-2 10H5zm0 2h14v2H5v-2z"/></svg>
-          </div>
-          <div id="authProfileBtn" style="width: 28px; height: 28px; border-radius: 50%; background: #30363d; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #8b949e; transition: 0.2s; font-weight: bold; font-size: 14px;" title="Sign In">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-          </div>
+            <div id="authProfileBtn" style="width: 28px; height: 28px; border-radius: 50%; background: #30363d; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #8b949e; transition: 0.2s; font-weight: bold; font-size: 14px;" title="Sign In">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </div>
             
             <div id="profileDropdown" class="profile-dropdown">
                 <div style="padding: 12px; border-bottom: 1px solid var(--border);">
@@ -305,6 +342,17 @@
           </button>
       </div>
       
+      <div style="margin-bottom: 20px; padding: 12px; background: var(--inset-bg); border-radius: 6px; display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+          <div>
+              <div style="color: #eff1f6; font-size: 13px; font-weight: 500;">GitHub Sync</div>
+              <div style="color: #8b949e; font-size: 11px; margin-top: 2px;">Show the push-to-GitHub popup after each accepted submission.</div>
+          </div>
+          <label class="toggle-switch">
+              <input type="checkbox" id="githubSyncToggle" checked>
+              <span class="toggle-slider"></span>
+          </label>
+      </div>
+
       <div style="margin-bottom: 16px;">
           <label style="display: block; color: #8a8a8a; font-size: 12px; margin-bottom: 6px; font-weight: 500;">GitHub Personal Access Token (Classic)</label>
           <input type="password" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" style="width: 100%; background: var(--inset-bg); border: 1px solid var(--border); color: #eff1f6; padding: 10px; border-radius: 4px; font-family: monospace; outline: none; box-sizing: border-box;" />
