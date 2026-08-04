@@ -1,3 +1,4 @@
+// --- UI HELPERS & FORMATTING ---
 const COMPANY_DISPLAY_NAMES = {
     "amazon": "Amazon", "google": "Google"
 };
@@ -184,15 +185,15 @@ async function loadProblemData(title) {
         
         const freeCompany = data.companies && data.companies[0] ? formatName(data.companies[0]) : "Standard";
         const hiddenCount = data.companies ? data.companies.length - 1 : 0;
+        const totalCount = data.companies ? data.companies.length : 0;
         
         if (globalIsPremium) {
             companyTags.innerHTML = data.companies.map(c => `<div class="tag-free">${formatName(c)}</div>`).join('');
         } else if (hiddenCount > 0) {
             companyTags.innerHTML = `
-                <div class="tag-free">${freeCompany}</div>
                 <div class="tag-locked" id="unlockCompaniesBtn" title="Sign in to unlock premium companies!">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                  +${hiddenCount}
+                  +${totalCount}
                 </div>
             `;
             document.getElementById('unlockCompaniesBtn').addEventListener('click', async (e) => {
@@ -260,7 +261,7 @@ async function loadProblemData(title) {
                         });
                     }
                 } else {
-                    btn.innerHTML = `+${hiddenCount}`;
+                    btn.innerHTML = `+${totalCount}`;
                 }
             });
         } else {

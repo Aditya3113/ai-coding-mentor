@@ -133,7 +133,36 @@ tabCompany.addEventListener('click', async () => {
 
     if (!globalIsPremium) {
         companySelect.disabled = true; topicSelect.disabled = true; sortSelect.disabled = true;
-        questionList.innerHTML = `<div style="padding: 60px 20px; text-align: center; color: #8b949e;"><h3 style="color: #eff1f6;">Premium Feature</h3><p>Unlock Company Prep to access targeted problem lists.</p><button id="prepUpgradeBtn" style="padding: 8px 16px; background: #ff9800; color: #000; border: none; border-radius: 4px; font-weight: bold; cursor: pointer;">Unlock Premium</button></div>`;
+
+        const dummyRow = (id, title, freq, diff, diffColor) => `
+            <div style="display: grid; grid-template-columns: 60px 1fr 50px 60px; gap: 10px; align-items: center; width: 100%; padding: 8px 12px;">
+                <div style="color: #eff1f6; font-size: 14px;">${id}</div>
+                <div style="color: #eff1f6; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${title}</div>
+                <div style="color: #ff9800; font-size: 12px; font-weight: bold; text-align: right;">${freq}</div>
+                <div style="color: ${diffColor}; font-size: 12px; font-weight: bold; text-align: right;">${diff}</div>
+            </div>`;
+        const dummyRows = [
+            dummyRow(1, "Two Sum", "48.2%", "Easy", "#00b8a3"),
+            dummyRow(2, "Add Two Numbers", "31.5%", "Medium", "#ffc01e"),
+            dummyRow(3, "Longest Substring", "27.8%", "Medium", "#ffc01e"),
+            dummyRow(4, "Median of Arrays", "19.4%", "Hard", "#ff375f"),
+            dummyRow(5, "Merge Intervals", "22.1%", "Medium", "#ffc01e"),
+            dummyRow(6, "Word Search", "15.6%", "Hard", "#ff375f"),
+        ].join('');
+
+        questionList.innerHTML = `
+            <div style="position: relative; min-height: 340px; border-radius: 6px; overflow: hidden;">
+                <div style="filter: blur(6px); opacity: 0.5; pointer-events: none; user-select: none;">
+                    ${dummyRows}
+                </div>
+                <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px;">
+                    <div style="background: rgba(13, 17, 23, 0.92); border: 1px solid #ff9800; border-radius: 8px; padding: 28px 24px; text-align: center; max-width: 260px; box-shadow: 0 8px 24px rgba(0,0,0,0.5);">
+                        <h3 style="color: #eff1f6; margin: 0 0 8px 0;">Premium Feature</h3>
+                        <p style="color: #8b949e; font-size: 13px; margin: 0 0 16px 0;">Unlock Company Prep to access targeted problem lists.</p>
+                        <button id="prepUpgradeBtn" style="padding: 8px 16px; background: #ff9800; color: #000; border: none; border-radius: 4px; font-weight: bold; cursor: pointer;">Unlock Premium</button>
+                    </div>
+                </div>
+            </div>`;
         
         document.getElementById('prepUpgradeBtn').addEventListener('click', async (e) => {
             const btn = e.target; btn.innerHTML = `Loading...`;
