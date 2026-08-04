@@ -1,6 +1,12 @@
 // --- GLOBAL STATE & DOM ELEMENTS ---
 var globalUser = null;
 var globalIsPremium = false;
+
+function setPremiumStatus(isPremium) {
+    globalIsPremium = isPremium;
+    if (premiumBadge) premiumBadge.style.display = isPremium ? "flex" : "none";
+}
+
 var globalDatabaseArray = [];
 
 var timerInterval = null;
@@ -9,6 +15,7 @@ var isTimerRunning = false;
 
 // Header & Auth
 const authProfileBtn = document.getElementById('authProfileBtn');
+const premiumBadge = document.getElementById('premiumBadge'); 
 const profileDropdown = document.getElementById('profileDropdown');
 const dropdownEmail = document.getElementById('dropdownEmail');
 const signOutBtn = document.getElementById('signOutBtn');

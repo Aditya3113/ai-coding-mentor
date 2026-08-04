@@ -1,4 +1,3 @@
-// --- UI HELPERS & FORMATTING ---
 const COMPANY_DISPLAY_NAMES = {
     "amazon": "Amazon", "google": "Google"
 };
@@ -208,7 +207,7 @@ async function loadProblemData(title) {
                     btn.innerHTML = `Checking access...`;
                     const isPremium = await window.checkUserPremium(user.uid);
                     if (isPremium) {
-                        globalIsPremium = true; 
+                        setPremiumStatus(true);
                         companyTags.innerHTML = data.companies.map(c => `<div class="tag-free">${formatName(c)}</div>`).join('');
                     } else {
                         btn.style.display = "none";
@@ -235,7 +234,7 @@ async function loadProblemData(title) {
                                     const vData = await res.json();
                                     if (vData.success) {
                                         await window.upgradeUserToPremium(user.uid);
-                                        globalIsPremium = true; 
+                                        setPremiumStatus(true);
                                         fetchContext(); 
                                         paymentContainer.remove(); 
                                     } else {

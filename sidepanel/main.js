@@ -10,6 +10,7 @@ async function initAuth(providedUser = undefined) {
         authProfileBtn.style.color = "#fff";
         authProfileBtn.innerHTML = globalUser.email ? globalUser.email.charAt(0).toUpperCase() : "U";
         dropdownEmail.textContent = globalUser.email || "Premium User";
+        setPremiumStatus(await window.checkUserPremium(globalUser.uid));
         
         let profileData = null;
         if (typeof window.getUserProfileData === 'function') {
@@ -37,6 +38,7 @@ async function initAuth(providedUser = undefined) {
         authProfileBtn.style.color = "#8b949e";
         authProfileBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`;
         if (profileDropdown) profileDropdown.style.display = "none";
+        setPremiumStatus(false);
         globalIsPremium = false;
     }
 }
@@ -71,7 +73,7 @@ if (signOutBtn) {
             signOutBtn.innerText = "Signing out...";
             await window.signOut(); 
             globalUser = null;
-            globalIsPremium = false;
+            setPremiumStatus(false); 
             profileDropdown.style.display = "none";
             signOutBtn.innerText = "Sign Out";
             
@@ -165,7 +167,7 @@ tabCompany.addEventListener('click', async () => {
             if (user) {
                 btn.innerHTML = `Checking access...`;
                 const isPremium = await window.checkUserPremium(user.uid);
-                if (isPremium) { globalIsPremium = true; tabCompany.click(); } 
+                if (isPremium) { setPremiumStatus(true); tabCompany.click(); } 
                 else {
                     btn.style.display = "none";
                     const paymentContainer = document.createElement('div');
