@@ -1,5 +1,15 @@
-# .gitignore
+# Dependencies & build output
 node_modules/
-.DS_Store
-.env
 dist/
+build/
+coverage/
+*.zip
+
+# Environment & secrets
+.env
+.env.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
