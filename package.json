@@ -1,0 +1,16 @@
+{
+  "name": "ai-coding-mentor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome Manifest V3 extension for LeetCode interview prep, timers, company problem lists, and GitHub solution sync.",
+  "scripts": {
+    "lint": "node scripts/lint.js",
+    "test": "node --test tests/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage tests/*.test.js",
+    "check": "npm run lint && npm test",
+    "package": "node scripts/package-extension.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
