@@ -1,18 +1,20 @@
-// --- GLOBAL STATE & DOM ELEMENTS ---
+/**
+ * Shared side panel application state and cached DOM element references.
+ */
 var globalUser = null;
 var globalIsPremium = false;
-
-// Single source of truth for premium status changes — keeps globalIsPremium
-// and the header badge in sync no matter where premium status is updated.
-function setPremiumStatus(isPremium) {
-    globalIsPremium = isPremium;
-    if (premiumBadge) premiumBadge.style.display = isPremium ? "inline-block" : "none";
-}
 var globalDatabaseArray = [];
 
 var timerInterval = null;
 var timerSecondsRemaining = 0;
 var isTimerRunning = false;
+
+function setPremiumStatus(isPremium) {
+  globalIsPremium = isPremium;
+  if (premiumBadge) {
+    premiumBadge.style.display = isPremium ? 'inline-block' : 'none';
+  }
+}
 
 // Header & Auth
 const authProfileBtn = document.getElementById('authProfileBtn');
