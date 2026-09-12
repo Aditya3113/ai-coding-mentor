@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prep Mentor Dashboard</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-title-group">
+      <span class="problem-title" id="headerTitle">Prep Dashboard</span>
+      <span class="difficulty-badge" id="difficultyBadge" style="display:none"></span>
+      <span id="premiumBadge" class="premium-badge" title="Premium Member">PRO</span>
+    </div>
+
+    <div class="header-actions">
+      <button id="settingsBtn" class="icon-btn" title="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      </button>
+
+      <div class="profile-container" id="profileContainer">
+        <div id="authProfileBtn" class="auth-profile-btn" title="Sign In">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </div>
+
+        <div id="profileDropdown" class="profile-dropdown">
+          <div class="profile-dropdown-header">
+            <div class="profile-dropdown-label">Signed in as</div>
+            <div id="dropdownEmail" class="profile-dropdown-email">-</div>
+          </div>
+          <button id="signOutBtn" class="dropdown-btn">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs">
+    <button id="tabActive" class="nav-tab is-active">Active Problem</button>
+    <button id="tabCompany" class="nav-tab">Company Prep</button>
+  </nav>
+
+  <div class="utility-bar">
+    <div class="utility-group">
+      <select id="themeSelect" class="theme-select">
+        <option value="default">Default Theme</option>
+        <option value="monokai">Monokai Dark</option>
+        <option value="github">GitHub Dark</option>
+      </select>
+    </div>
+    <button id="btnFormatCode" class="format-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="format-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+      Format Code
+    </button>
+  </div>
+
+  <section id="companyPrepState" class="company-prep-state">
+    <div class="filter-bar">
+      <select id="companySelect" class="filter-select">
+        <option value="">Select Company...</option>
+      </select>
+
+      <select id="topicSelect" class="filter-select">
+        <option value="All">All Topics</option>
+      </select>
+
+      <select id="sortSelect" class="filter-select full-width">
+        <option value="freq-desc">Frequency (High to Low)</option>
+        <option value="diff-asc">Difficulty (Easy to Hard)</option>
+        <option value="diff-desc">Difficulty (Hard to Easy)</option>
+      </select>
+    </div>
+
+    <div id="questionList" class="question-list">
+      <p class="empty-hint">Select a company to view problems.</p>
+    </div>
+  </section>
+
+  <main id="activeProblemContainer">
+    <div id="idleState">
+      <p>Waiting for LeetCode problem...</p>
+    </div>
+
+    <div id="lockdownState" class="lockdown-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+      <h2>Contest Mode Active</h2>
+      <p>Extension disabled to enforce fair play.<br>Focus up and good luck!</p>
+    </div>
+
+    <div id="dashboardState">
+      <div class="timer-container">
+        <div class="timer-left">
+          <div id="pressureTimer" class="pressure-timer">00:00</div>
+          <div class="timer-input-wrap">
+            <input type="number" id="timerInput" class="timer-input" value="30" min="1" max="180" />
+            <span class="timer-unit">min</span>
+          </div>
+        </div>
+        <div class="timer-actions">
+          <button id="timerToggleBtn" class="btn-timer-toggle">Start</button>
+          <button id="timerResetBtn" class="btn-timer-reset">Reset</button>
+        </div>
+      </div>
+
+      <div class="accordion-item locked active">
+        <div class="accordion-header">
+          <div class="header-left">
+            <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span>Companies</span>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+        <div class="accordion-content">
+          <div class="tags" id="companyTags"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="settingsModal" class="settings-modal">
+    <div class="settings-header">
+      <h2>Configuration</h2>
+      <button id="closeSettingsBtn" class="settings-close-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <div class="settings-toggle-card">
+      <div>
+        <div class="settings-toggle-title">GitHub Sync</div>
+        <div class="settings-toggle-desc">Show the push-to-GitHub popup after each accepted submission.</div>
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox" id="githubSyncToggle" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <div class="settings-field">
+      <label class="settings-label" for="ghTokenInput">GitHub Personal Access Token (Classic)</label>
+      <input type="password" id="ghTokenInput" class="settings-input" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" />
+      <div class="settings-help">Requires <b>repo</b> scope. <a href="https://github.com/settings/tokens/new?scopes=repo&description=AI+Coding+Mentor+Sync" target="_blank">Generate token here</a>.</div>
+    </div>
+
+    <div class="settings-field last">
+      <label class="settings-label" for="ghRepoInput">Target Repository Name</label>
+      <input type="text" id="ghRepoInput" class="settings-input" placeholder="LeetCode-Solutions" />
+    </div>
+
+    <button id="saveSettingsBtn" class="settings-save-btn">Save Configuration</button>
+    <div id="settingsSaveStatus" class="settings-save-status">Settings saved successfully!</div>
+  </div>
+
+  <!-- Third-party vendor SDKs -->
+  <script src="../../vendor/firebase/firebase-app.js"></script>
+  <script src="../../vendor/firebase/firebase-auth.js"></script>
+  <script src="../../vendor/firebase/firebase-firestore.js"></script>
+
+  <!-- Shared modules -->
+  <script src="../shared/config.js"></script>
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="../shared/sanitize.js"></script>
+
+  <!-- Sidepanel application modules -->
+  <script src="auth.js"></script>
+  <script src="state.js"></script>
+  <script src="api.js"></script>
+  <script src="ui.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
