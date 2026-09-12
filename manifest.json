@@ -6,19 +6,19 @@
   "permissions": [
     "sidePanel",
     "tabs",
-    "scripting",
     "storage",
     "identity",
     "unlimitedStorage"
   ],
   "host_permissions": [
-    "https://leetcode.com/*"
+    "https://leetcode.com/*",
+    "https://api.github.com/*"
   ],
   "side_panel": {
-    "default_path": "sidepanel/sidepanel.html"
+    "default_path": "src/sidepanel/sidepanel.html"
   },
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "src/background/index.js"
   },
   "action": {
     "default_title": "Open Mentor"
@@ -27,10 +27,12 @@
     {
       "matches": ["*://leetcode.com/problems/*"],
       "js": [
-        "content/tracker.js",
-        "content/themes.js",
-        "content/formatter.js",
-        "content/content.js"
+        "src/shared/config.js",
+        "src/shared/constants.js",
+        "src/content/tracker.js",
+        "src/content/themes.js",
+        "src/content/formatter.js",
+        "src/content/index.js"
       ]
     }
   ]
