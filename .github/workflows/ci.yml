@@ -67,7 +67,7 @@ jobs:
         run: npm run package
 
       - name: Upload extension artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ai-coding-mentor-extension
           path: dist/*.zip
